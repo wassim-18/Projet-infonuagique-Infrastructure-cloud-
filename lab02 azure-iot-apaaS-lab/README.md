@@ -1,91 +1,25 @@
-📌 Azure IoT aPaaS Lab — Data Pipeline & Visualization
-🎯 Objectif
+# Lab 02 : télémétrie IoT Azure et visualisation Flask
 
-Mettre en place une architecture IoT complète sur Microsoft Azure permettant :
+## Architecture réalisée
 
-La collecte de données capteurs simulées
+```mermaid
+flowchart LR
+  A["Capteur simulé en Python"] --> B["Azure IoT Hub"]
+  B -->|Routage de télémétrie| C["Azure Cosmos DB (NoSQL)"]
+  C -->|Lecture des relevés| D["Application Flask locale"]
+  D --> E["Tableau dans le navigateur"]
+```
 
-Le routage via Azure IoT Hub
+Le simulateur envoie des relevés de température et d’humidité horodatés. IoT Hub les achemine vers Cosmos DB. À chaque chargement de la page, Flask affiche les 20 documents les plus récents selon l’horodatage système de Cosmos DB.
 
-Le stockage dans Azure Cosmos DB
+![Capture de l’application Flask locale : mesures simulées avec identifiant et horodatage](docs/screenshots/web.png)
 
-La visualisation via une application Web Flask
+## Reproduire le labo
 
-🏗 Architecture
+1. Configurer IoT Hub, le routage et Cosmos DB. Voir les [notes de configuration Azure](infra/azure_setup.md). Flask attend la base `iotdb` et le conteneur `telemetry`.
+2. Installer les dépendances dans un environnement Python isolé : `python -m pip install azure-iot-device azure-cosmos flask`.
+3. Fournir `IOTHUB_DEVICE_CONN` au simulateur et `COSMOS_CONNSTR` à Flask. `DEVICE_ID` est facultative. Ne pas mettre les chaînes de connexion dans Git ni dans les captures.
+4. Lancer `python python/send_telemetry.py` et `python webapp/app.py` dans deux terminaux, depuis le dossier du labo.
+5. Ouvrir `http://localhost:5000` et recharger la page pour vérifier l’arrivée des relevés. Utiliser le serveur Flask de développement uniquement en local.
 
-🛠 Technologies utilisées
-
-Azure IoT Hub
-
-Azure Cosmos DB (NoSQL API)
-
-Python 3
-
-Flask
-
-Azure SDK for Python
-
-GitHub
-
-🔄 Pipeline de données
-Python Simulator → IoT Hub → Cosmos DB → Flask WebApp → Browser
-
-📁 Structure du projet
-azure-iot-apaaS-lab/
-├── docs/        # Captures d’écran
-├── infra/       # Procédures Azure
-├── python/      # Simulation IoT
-├── webapp/      # Application Web
-
-⚙️ Installation
-# 1) Cloner le dépôt principal (qui contient lab01 + lab02)
-git clone https://github.com/wassim-18/Projet-infonuagique-Infrastructure-cloud-.git
-
-# 2) Aller dans le dossier du lab02
-cd Projet-infonuagique-Infrastructure-cloud-
-cd "lab02 azure-iot-apaaS-lab"
-
-# 3) Installer les dépendances Python
-pip install azure-iot-device azure-cosmos flask
-
-3. Variables d’environnement
-
-Sous PowerShell :
-
-$env:COSMOS_CONNSTR="YOUR_CONNECTION_STRING"
-
-▶️ Exécution
-Lancer le simulateur IoT
-python python/send_telemetry.py
-
-Lancer le serveur Web
-python webapp/app.py
-
-
-Accès :
-
-http://localhost:5000
-
-📊 Résultat
-
-Les données température/humidité sont affichées en temps réel depuis Cosmos DB.
-
-Voir /docs/screenshots/.
-
-🔐 Sécurité
-
-Authentification par clé Cosmos DB
-
-Pare-feu IP Azure
-
-Accès restreint
-
-👨‍💻 Auteur
-
-Wassim Ben Younes
-Étudiant — Infrastructure & Cybersécurité
-GitHub: https://github.com/wassim-18
-
-📜 Licence
-
-Projet académique — Usage éducatif.
+[Simulateur Python](python/send_telemetry.py) · [Application Flask](webapp/app.py)
