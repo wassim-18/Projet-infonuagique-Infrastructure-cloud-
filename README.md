@@ -1,115 +1,29 @@
-# ☁️ Cloud Infrastructure & DevOps Labs
+# Laboratoires d’infrastructure infonuagique sur Azure
 
-## 📌 Présentation
+Deux projets pratiques de Wassim Ben Younes, réalisés dans le cadre de l’AEC en infrastructure informatique et cybersécurité au Collège de Bois-de-Boulogne.
 
-Ce dépôt regroupe mes projets pratiques en infrastructure infonuagique, virtualisation, conteneurisation, automatisation et sécurisation des systèmes.
+## Projet vedette : de la télémétrie IoT à une application web
 
-Chaque laboratoire correspond à un environnement réel déployé, testé et documenté dans une logique professionnelle.
+Un simulateur Python produit des relevés de température et d’humidité. **Azure IoT Hub** reçoit les messages et les achemine vers **Azure Cosmos DB**. Une application **Flask** exécutée localement interroge la base et affiche les relevés.
 
----
+![Capture du laboratoire : tableau Flask montrant les mesures simulées avec leur horodatage](lab02%20azure-iot-apaaS-lab/docs/screenshots/web.png)
 
-## 🎯 Objectifs
+*Capture du laboratoire : données simulées affichées dans l’application Flask locale.*
 
-- Concevoir des architectures cloud sécurisées
-- Déployer des services conteneurisés
-- Automatiser l’administration système
-- Appliquer les bonnes pratiques de cybersécurité
-- Documenter chaque projet pour usage professionnel
+[Voir le schéma, le code et la configuration du labo IoT](lab02%20azure-iot-apaaS-lab/README.md)
 
----
+## Deuxième laboratoire : application PHP et MySQL sur Azure
 
-## 🏗️ Architecture & Technologies
+Une page **Apache/PHP** déployée avec **Azure Container Instances** lit les données d’un conteneur **MySQL** distinct et construit un tableau HTML. **phpMyAdmin** sert à administrer la base séparément.
 
-- Microsoft Azure (ACI, IaaS, PaaS)
-- Docker & Containers
-- Linux (Debian, AlmaLinux)
-- Apache / Nginx / PHP / MySQL
-- Ansible (Automatisation)
-- GitHub (Versioning)
-- Sécurisation & Hardening
+[Voir le labo Azure Container Instances](lab01-azure-aci-php-mysql/README.md)
 
----
+## Essai distinct : Active Directory entre Azure et AWS
 
-## 📁 Liste des laboratoires
+J’ai créé des machines virtuelles et un réseau sur Azure, puis tenté une jonction de machines clientes à un domaine Active Directory entre Azure et AWS. **La jonction n’a pas été validée.** Pour reprendre le diagnostic : confirmer le chemin réseau privé, vérifier la résolution DNS du domaine depuis le client, puis tester la découverte du contrôleur de domaine.
 
-### 🔹 Lab 01 — Azure ACI : PHP / MySQL / phpMyAdmin
-📂 `lab01-azure-aci-php-mysql/`
+## Compétences mises en pratique
 
-- Architecture 3-tiers sur Azure
-- MySQL distant
-- phpMyAdmin
-- Frontend Apache/PHP
-- Connexion inter-conteneurs
+Déploiement de conteneurs sur Azure, intégration de services cloud, administration Linux, configuration MySQL, télémétrie Python, visualisation Flask et documentation technique.
 
-➡️ [Voir le lab](./lab01-azure-aci-php-mysql)
-
----
-
-### 🔹 Lab 02 — Docker : Reverse Proxy Nginx
-📂 `lab02-docker-nginx-reverse-proxy/`
-
-- Reverse proxy
-- Load balancing
-- SSL
-- Sécurisation web
-
-➡️ [Voir le lab](./lab02-docker-nginx-reverse-proxy)
-
----
-
-### 🔹 Lab 03 — Ansible : Hardening Linux
-📂 `lab03-ansible-hardening/`
-
-- Sécurisation SSH
-- Firewall nftables
-- Fail2Ban
-- Audit système
-
-➡️ [Voir le lab](./lab03-ansible-hardening)
-
----
-
-### 🔹 Lab 04 — Kubernetes : Déploiement applicatif
-📂 `lab04-kubernetes-basics/`
-
-- Pods / Services
-- Ingress
-- Volumes
-- Scaling
-
-➡️ [Voir le lab](./lab04-kubernetes-basics)
-
----
-
-## 📸 Captures d’écran
-
-Chaque laboratoire contient un dossier `screenshots/` avec les preuves de fonctionnement.
-
----
-
-## 🔐 Sécurité
-
-Les projets respectent les bonnes pratiques :
-
-- Pas de secrets en clair
-- Comptes dédiés
-- Cloisonnement réseau
-- Durcissement système
-
----
-
-## 👨‍💻 Auteur
-
-**Wassim Ben Younes**  
-Étudiant — Infrastructure informatique & cybersécurité  
-Collège de Bois-de-Boulogne (Québec)
-
-GitHub : https://github.com/wassim-18  
-LinkedIn : (à ajouter)
-
----
-
-## 📄 Licence
-
-Projet à but pédagogique et professionnel.
-Utilisation libre à des fins éducatives.
+[Notes de cours sur l’infonuagique et la virtualisation](note/r%C3%A9sum%C3%A9e.md) · Projet pédagogique.
