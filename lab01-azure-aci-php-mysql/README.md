@@ -1,122 +1,30 @@
-# Lab 01 — Azure ACI : PHP / MySQL / phpMyAdmin
+# Lab 01 : application PHP et MySQL sur Azure Container Instances
 
-## 📌 Description
+## Objectif
 
-Ce laboratoire démontre le déploiement d’une application web 3-tiers sur Microsoft Azure à l’aide d’Azure Container Instances.
+Séparer le serveur web de la base de données et vérifier qu’une application PHP peut lire des données dans un autre conteneur Azure.
 
-L’architecture comprend :
-- Un serveur MySQL (Base de données)
-- phpMyAdmin (Administration)
-- Un serveur Apache/PHP (Frontend web)
+```mermaid
+flowchart LR
+  A["Navigateur"] --> B["Apache et PHP (ACI)"]
+  B --> C["MySQL 8 (ACI)"]
+  D["phpMyAdmin (ACI)"] --> C
+```
 
----
+phpMyAdmin sert à administrer la base. Il n’est pas un intermédiaire entre PHP et MySQL.
 
-## 🏗 Architecture
-Client Web
-↓
-Apache + PHP (ACI)
-↓
-MySQL (ACI)
+## Déploiement et validation
 
+1. Préparer MySQL 8 et importer le [script SQL](sql/init.sql).
+2. Créer un compte réservé à l’application, avec accès en lecture à la table `clients`.
+3. Fournir les variables ci-dessous et déployer [la page PHP](app/index.php) avec l’extension `mysqli`.
+4. Vérifier que la page affiche les enregistrements attendus. Une table vide affiche « Aucun résultat ».
 
----
+| Variable | Rôle |
+|---|---|
+| `DB_HOST` | Nom DNS ou adresse privée de MySQL |
+| `DB_NAME` | Nom de la base défini dans le script SQL |
+| `DB_USER` | Compte MySQL réservé à l’application |
+| `DB_PASSWORD` | Mot de passe fourni par le mécanisme sécurisé du déploiement |
 
-## 🚀 Technologies utilisées
-
-- Microsoft Azure (ACI)
-- Docker Containers
-- MySQL 8
-- phpMyAdmin
-- Apache2
-- PHP 8.2
-- Debian 12
-- Linux CLI
-
----
-
-## ⚙️ Déploiement
-
-### 1️⃣ Création du conteneur MySQL
-
-``bash
-Image: mysql:8.0
-Port: 3306
-Env:
-MYSQL_ROOT_PASSWORD=*****
-
-2️⃣ Création du conteneur phpMyAdmin
-Image: phpmyadmin
-Port: 80
-Env:
-PMA_HOST=<mysql-fqdn>
-MYSQL_ROOT_PASSWORD=*****
-
-3️⃣ Création du conteneur Web (Debian)
-Image: debian:12
-Port: 80
-Command: tail -f /dev/null
-
-
-Installation des services :
-
-apt update
-apt install apache2 php php-mysql
-
-🗄 Base de données
-
-La base ecommerce contient la table clients.
-
-Structure :
-
-CREATE TABLE clients (
-  client_id INT AUTO_INCREMENT PRIMARY KEY,
-  client_fname VARCHAR(50),
-  client_lname VARCHAR(50),
-  client_email VARCHAR(100)
-);
-
-💻 Application PHP
-
-Le fichier index.php permet :
-
-Connexion à MySQL
-
-Lecture des clients
-
-Affichage HTML dynamique
-
-📸 Résultat
-
-🔐 Sécurité
-
-Améliorations possibles :
-
-Utilisation d’un compte MySQL dédié
-
-Variables d’environnement
-
-HTTPS (TLS)
-
-Restriction réseau
-
-📚 Compétences démontrées
-
-Déploiement cloud
-
-Conteneurisation
-
-Administration Linux
-
-Gestion de base de données
-
-Développement PHP
-
-Réseau Azure
-
-Documentation technique
-
-👨‍💻 Auteur
-
-Wassim Ben Younes
-Infrastructure & Cybersécurité — AEC
-
+Ne pas inclure de secret dans Git. Ne pas exposer les ports MySQL ni l’interface phpMyAdmin sur Internet pour ce labo.
